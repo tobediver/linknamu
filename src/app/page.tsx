@@ -1,14 +1,11 @@
+import LinkList from "@/components/LinkList";
+import { links } from "@/lib/links";
+
 const profile = {
   name: "킬리안 음바페",
   bio: "레알 마드리드 | 10번 공격수",
   avatar: "/profile.jpg",
 };
-
-const links = [
-  { title: "Github", url: "https://github.com" },
-  { title: "LinkedIn", url: "https://linkedin.com" },
-  { title: "Blog", url: "https://example.com" },
-];
 
 export default function Home() {
   return (
@@ -29,20 +26,7 @@ export default function Home() {
         </h1>
         <p className="mt-1 text-zinc-600 dark:text-zinc-400">{profile.bio}</p>
 
-        <ul className="mt-8 flex w-full flex-col gap-4">
-          {links.map((link) => (
-            <li key={link.title}>
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full rounded-xl border border-zinc-300 bg-white px-5 py-4 text-center font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800"
-              >
-                {link.title}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <LinkList links={links} />
       </main>
     </div>
   );
